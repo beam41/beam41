@@ -15,10 +15,3 @@
 <!-- steam-svg-start -->
 <p align="center"><a href="http://steamcommunity.com/profiles/76561198062644260"><img src="https://raw.githubusercontent.com/beam41/beam41/master/steam-1797739823082.svg" height="396"/></a></p>
 <!-- steam-svg-end -->
-
-
-
-
----
-
-<p align="center"><small>Powered by <a href="https://github.com/beam41/steam-top-svg">my GitHub action</a></small></p>
