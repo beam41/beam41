@@ -26,9 +26,19 @@ jobs:
       #     token: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       #     clientId: ${{ secrets.SPOTIFY_CLIENT_ID }}
       #     cliSecret: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+      # steam-top-svg is private: check it out with a read-only token,
+      # then run it as a local action
+      - name: Checkout steam-top-svg
+        uses: actions/checkout@v7
+        with:
+          repository: beam41/steam-top-svg
+          ref: main
+          token: ${{ secrets.STEAM_TOP_SVG_TOKEN }}
+          path: .steam-top-svg
+          persist-credentials: false
       - name: Get info from steam and write new readme
         id: steam
-        uses: beam41/steam-top-svg@main
+        uses: ./.steam-top-svg
         with:
           rawBasePath: https://raw.githubusercontent.com/beam41/beam41/master/
           apiKey: ${{ secrets.STEAM_KEY }}
@@ -37,6 +47,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          rm -rf .steam-top-svg
           git add .
           git commit -m "Update Steam data to readme"
       - name: Push change
