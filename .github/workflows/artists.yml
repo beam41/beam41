@@ -6,10 +6,10 @@ on:
 jobs:
   spotify-to-readme-job:
     runs-on: ubuntu-latest
-    name: Write Spotify songs to readme
+    name: Write Steam games to readme
     steps:
       - name: Checkout
-        uses: actions/checkout@main
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       # - name: Get info from Spotify and write new readme
@@ -38,9 +38,9 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add .
-          git commit -m "Update Spotify data to readme"
+          git commit -m "Update Steam data to readme"
       - name: Push change
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@v1.3.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.ref }}
